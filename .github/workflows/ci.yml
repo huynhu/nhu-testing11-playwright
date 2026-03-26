@@ -30,6 +30,39 @@ jobs:
       # B4: tai browser (chromium) de chay test
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
+      # B4.1: Tao file .env de luu thong tin dang nhap
+      - name: Create .env file
+        run: |
+          echo "USERNAME=${{secrets.USERNAME}}" >> .env
+          echo "USERNAME=${{secrets.PASSWORD}} >> .env
       # B5: chay test bang Playwright
       - name: Run Playwright test
         run: npx playwright test --project=chromium
+      # B6: Tao bao cao Allure (neu co)
+      - name: Generate Allure report
+        if: always()
+        run: |
+          # kiem tra folder allure-results co ton tai khong
+          if [-d "allure-results"]: then
+              # neu co thi tao bao cao allure
+              npm run -s allure:generate || true # bo qua loi neu co
+          else
+              echo "No allure-results folder found, skipping report generation."
+          fi
+
+      # B7: Upload bao cao allure len Github Actions (neu co)
+      - name: Upload Allure Report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-allure-report
+          # neu khong tim thay file nao de upload thi bao warning, khong cho fail job
+          if-no-files-found: warn
+          # liet ke tat ca file can upload
+          path: |
+            playwright-report/
+            allure-results/
+            allure-report/
+            test-results/
+
+      # B8: Gui report qua Slack
