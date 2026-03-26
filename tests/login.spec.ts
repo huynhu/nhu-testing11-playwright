@@ -1,5 +1,5 @@
 import test, { expect } from "@playwright/test";
-import { LoginPage } from "../nhu-testing11-playwright/pages/LoginPage";
+import { LoginPage } from "../pages/LoginPage";
 import { readCsv } from "./utils/readCsv";
 
 test.describe("Login tests", () => {

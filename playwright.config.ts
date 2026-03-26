@@ -1,5 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
+import dotenv from "dotenv";
 
+dotenv.config();
 /**
  * Read environment variables from file.
  * https://github.com/motdotla/dotenv
@@ -28,7 +30,7 @@ export default defineConfig({
   ],
   // Them timeout cho expect, neu vuot qua thoi gian nay ma dk chua thoa => fail
   expect: {
-    timeout: 10000,
+    timeout: 30000,
   },
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {

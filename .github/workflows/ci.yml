@@ -1,0 +1,35 @@
+name: CI (playwright)
+# Kích hoạt workflow khi có push hoặc pull requesst vào nhánh main
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    # Su dung OS-ubuntu-latest de chay job
+    runs-on: ubuntu-latest
+    # gioi han thoi gian chay cho job la 30 phut
+    timeout-minutes: 30
+    steps:
+      # B1: Lay code tu repository ve
+      - name: Pull code from repository (checkout)
+        uses: actions/checkout@v4
+      # B2: Cai dat node.js(phien ban 20.0.0 hoac moi hon)
+      - name: Set up node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      # B3: Cai dat cac dependencies(library) cua du an
+      - name: install dependences
+        run: npm install
+      # B4: tai browser (chromium) de chay test
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      # B5: chay test bang Playwright
+      - name: Run Playwright test
+        run: npx playwright test --project=chromium
