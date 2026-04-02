@@ -1,6 +1,6 @@
 import test, { expect } from "@playwright/test";
-import { LoginPage } from "../nhu-testing11-playwright/pages/LoginPage";
-import { HomePage } from "../nhu-testing11-playwright/pages/HomePage";
+import { LoginPage } from "../pages/LoginPage";
+import { HomePage } from "../pages/HomePage";
 
 test.describe("Home page tests", () => {
   // LUU Y: vi test case nay can login thanh cong
